@@ -363,6 +363,7 @@ function IncidentList() {
 
 function IncidentForm() {
   const { id } = useParams()
+  const { user } = useAuth()
   const navigate = useNavigate()
   const [services, setServices] = useState([])
   const [users, setUsers] = useState([])
@@ -468,6 +469,14 @@ function IncidentForm() {
           {services.map((service) => <option key={service._id} value={service._id}>{service.name}</option>)}
         </select>
       </label>
+      {!optionsLoading && !error && services.length === 0 && (
+        <div className="full empty service-empty">
+          <p>No services have been configured yet.</p>
+          {user?.role === 'Admin'
+            ? <NavLink className="secondary compact" to="/services">Add a service</NavLink>
+            : <span>Ask an Admin to add a service before creating this incident.</span>}
+        </div>
+      )}
       <label htmlFor="incident-severity">Severity
         <select id="incident-severity" name="severity" value={form.severity} onChange={updateForm}>
           {['Critical', 'High', 'Medium', 'Low'].map((value) => <option key={value} value={value}>{value}</option>)}

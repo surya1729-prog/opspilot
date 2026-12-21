@@ -201,6 +201,21 @@ describe('incident workflows', () => {
   })
 
   describe('incident assignments', () => {
+    it('links Admins to service setup when no services exist', async () => {
+      localStorage.setItem('opspilot_token', 'test-token')
+      api.get.mockImplementation((path) => {
+        if (path === '/auth/me') return Promise.resolve({ data: { user } })
+        if (path === '/services') return Promise.resolve({ data: { services: [] } })
+        if (path === '/auth/users') return Promise.resolve({ data: [user] })
+        throw new Error(`Unexpected GET ${path}`)
+      })
+      renderAt('/incidents/new')
+
+      expect(await screen.findByText('No services have been configured yet.')).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Add a service' })).toHaveAttribute('href', '/services')
+      expect(screen.getByLabelText('Affected service')).toBeDisabled()
+    })
+
     it('loads team members and assigns an incident to a Developer', async () => {
       localStorage.setItem('opspilot_token', 'test-token')
       api.get.mockImplementation((path) => {
