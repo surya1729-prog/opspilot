@@ -139,4 +139,3 @@ UI debugging and refinement: traced a broken incident-list rendering issue, impr
 Deployment configuration: sanitized the tracked environment template, made the Windows DNS override opt-in, added the Vercel SPA rewrite, and checked the backend tests and frontend production build.
 Connectivity diagnosis: checked the local API and attempted a MongoDB handshake without exposing the connection URI; the Atlas DNS/connection check remains unresolved, so no successful live database workflow is claimed.
 
-u can send me updated readme.md
